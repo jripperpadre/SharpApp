@@ -1,0 +1,34 @@
+{% extends "accounts/auth_card.html" %}
+{% block title %}Members | {{ organization.name }}{% endblock %}
+{% block auth_content %}
+<h1 class="h3 fw-bold mb-1">Manage members</h1>
+<p class="text-white-50 mb-4">Add existing platform users to {{ organization.name }} and control their role.</p>
+<form class="mb-4" method="post" action="{% url 'organizations:member_add' organization.slug %}">
+  {% csrf_token %}
+  <div class="row g-2">
+    <div class="col-md-7">{{ member_form.email }}</div>
+    <div class="col-md-3">{{ member_form.role }}</div>
+    <div class="col-md-2"><button class="btn btn-light w-100" type="submit">Add</button></div>
+  </div>
+</form>
+<ul class="list-group mb-4">
+  {% for membership in memberships %}
+    <li class="list-group-item">
+      <div class="d-flex flex-wrap justify-content-between gap-2 align-items-center">
+        <div><strong>{{ membership.user.email }}</strong><br><small>{{ membership.user.full_name|default:membership.user.username }}</small></div>
+        <div class="d-flex gap-2">
+          <form method="post" action="{% url 'organizations:member_role' organization.slug membership.id %}">
+            {% csrf_token %}
+            <select class="form-select form-select-sm" name="role">
+              {% for value, label in role_form.fields.role.choices %}<option value="{{ value }}" {% if membership.role == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-sm btn-outline-dark mt-2" type="submit">Update</button>
+          </form>
+          <form method="post" action="{% url 'organizations:member_remove' organization.slug membership.id %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">Remove</button></form>
+        </div>
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+<a class="btn btn-outline-light w-100" href="{% url 'organizations:detail' organization.slug %}">Back to organization</a>
+{% endblock %}

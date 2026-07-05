@@ -1,0 +1,26 @@
+{% extends "accounts/auth_card.html" %}
+{% block title %}Organizations | Sharp Sharp App{% endblock %}
+{% block auth_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Organizations</h1>
+    <p class="text-white-50 mb-0">Choose the business workspace you want to automate.</p>
+  </div>
+  <a class="btn btn-light" href="{% url 'organizations:create' %}">New</a>
+</div>
+{% if organizations %}
+  <div class="list-group list-group-flush rounded-4 overflow-hidden">
+    {% for organization in organizations %}
+      <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'organizations:detail' organization.slug %}">
+        <span><strong>{{ organization.name }}</strong><br><small>{{ organization.industry|default:"No industry set" }}</small></span>
+        <span class="badge text-bg-dark">Open</span>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-center py-4">
+    <p class="text-white-50">You do not have an organization yet.</p>
+    <a class="btn btn-light" href="{% url 'organizations:create' %}">Create your first organization</a>
+  </div>
+{% endif %}
+{% endblock %}

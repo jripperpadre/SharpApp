@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="min-vh-100 d-flex align-items-center hero-shell">
+  <section class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-5">
+        <div class="glass-card p-4 p-md-5 text-white">
+          {% block auth_content %}{% endblock %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

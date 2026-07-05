@@ -1,0 +1,25 @@
+{% extends "accounts/auth_card.html" %}
+{% block title %}{{ organization.name }} | Sharp Sharp App{% endblock %}
+{% block auth_content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ organization.name }}</h1>
+    <p class="text-white-50 mb-0">{{ organization.industry|default:"Business workspace" }}</p>
+  </div>
+  <form method="post" action="{% url 'organizations:switch' organization.slug %}">{% csrf_token %}<button class="btn btn-outline-light btn-sm" type="submit">Set active</button></form>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6"><div class="p-3 rounded-4 bg-light text-dark"><small>Members</small><div class="fs-4 fw-bold">{{ memberships|length }}</div></div></div>
+  <div class="col-6"><div class="p-3 rounded-4 bg-light text-dark"><small>Timezone</small><div class="fs-6 fw-bold">{{ organization.default_timezone }}</div></div></div>
+</div>
+<h2 class="h5">Members</h2>
+<ul class="list-group mb-4">
+  {% for membership in memberships %}
+    <li class="list-group-item d-flex justify-content-between"><span>{{ membership.user.email }}</span><span class="badge text-bg-dark">{{ membership.role }}</span></li>
+  {% endfor %}
+</ul>
+<div class="d-grid gap-2">
+  <a class="btn btn-light" href="{% url 'organizations:members' organization.slug %}">Manage members</a>
+  <a class="btn btn-outline-light" href="{% url 'organizations:settings' organization.slug %}">Edit settings</a>
+</div>
+{% endblock %}

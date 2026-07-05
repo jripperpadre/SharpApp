@@ -1,0 +1,7 @@
+{% extends "accounts/auth_card.html" %}
+{% block title %}Profile | Sharp Sharp App{% endblock %}
+{% block auth_content %}
+<h1 class="h3 fw-bold mb-2">Your profile</h1>
+<p class="text-white-50 mb-4">{{ user.email }}</p>
+<dl class="row mb-0"><dt class="col-4">Username</dt><dd class="col-8">{{ user.username }}</dd><dt class="col-4">Timezone</dt><dd class="col-8">{{ user.timezone }}</dd></dl>
+{% endblock %}

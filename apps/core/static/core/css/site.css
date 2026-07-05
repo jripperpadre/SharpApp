@@ -1,0 +1,63 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.hero-shell {
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.55), transparent 34rem),
+    radial-gradient(circle at bottom right, rgba(20, 184, 166, 0.45), transparent 30rem),
+    linear-gradient(135deg, #060712 0%, #101827 48%, #111827 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2rem;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(1rem);
+}
+
+.feature-list li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.feature-list li:last-child {
+  border-bottom: 0;
+}
+
+.auth-body input,
+.auth-body select,
+.auth-body textarea {
+  background: rgba(255, 255, 255, 0.92);
+  border: 0;
+}
+
+.dashboard-shell {
+  background: linear-gradient(135deg, #090b18 0%, #101827 45%, #172554 100%);
+}
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(1rem);
+}
+
+.activity-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  color: rgba(255, 255, 255, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.activity-row:last-child {
+  border-bottom: 0;
+}

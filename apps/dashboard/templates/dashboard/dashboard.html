@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | {{ organization.name }}{% endblock %}
+{% block content %}
+<main class="dashboard-shell min-vh-100 py-5">
+  <section class="container py-5 mt-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 text-white">
+      <div>
+        <p class="text-uppercase small text-white-50 fw-semibold mb-2">Workspace dashboard</p>
+        <h1 class="display-6 fw-bold mb-1">{{ organization.name }}</h1>
+        <p class="text-white-50 mb-0">Monitor AI employees, knowledge, workflows, and tenant activity.</p>
+      </div>
+      <a class="btn btn-light" href="{% url 'organizations:detail' organization.slug %}">Workspace settings</a>
+    </div>
+
+    <div class="row g-4 mb-4">
+      {% for metric in summary.metrics %}
+        <div class="col-md-6 col-xl-3">
+          <article class="dashboard-card p-4 h-100">
+            <p class="text-white-50 small mb-2">{{ metric.label }}</p>
+            <div class="display-6 fw-bold text-white">{{ metric.value }}</div>
+            <p class="text-white-50 small mb-0">{{ metric.helper }}</p>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <section class="dashboard-card p-4 h-100">
+          <h2 class="h5 text-white mb-3">Recent AI tasks</h2>
+          {% for task in summary.recent_tasks %}
+            <div class="activity-row"><strong>{{ task.title }}</strong><span>{{ task.status }}</span></div>
+          {% empty %}
+            <p class="text-white-50 mb-0">No AI tasks yet.</p>
+          {% endfor %}
+        </section>
+      </div>
+      <div class="col-lg-4">
+        <section class="dashboard-card p-4 h-100">
+          <h2 class="h5 text-white mb-3">Workflow runs</h2>
+          {% for run in summary.recent_workflow_runs %}
+            <div class="activity-row"><strong>{{ run.workflow.name }}</strong><span>{{ run.status }}</span></div>
+          {% empty %}
+            <p class="text-white-50 mb-0">No workflow runs yet.</p>
+          {% endfor %}
+        </section>
+      </div>
+      <div class="col-lg-4">
+        <section class="dashboard-card p-4 h-100">
+          <h2 class="h5 text-white mb-3">Audit activity</h2>
+          {% for log in summary.recent_audit_logs %}
+            <div class="activity-row"><strong>{{ log.action }}</strong><span>{{ log.resource_type }}</span></div>
+          {% empty %}
+            <p class="text-white-50 mb-0">No audit activity yet.</p>
+          {% endfor %}
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

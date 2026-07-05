@@ -1,0 +1,23 @@
+{% extends "accounts/auth_card.html" %}
+{% block title %}Log in | Sharp Sharp App{% endblock %}
+{% block auth_content %}
+<h1 class="h3 fw-bold mb-2">Welcome back</h1>
+<p class="text-white-50 mb-4">Log in to manage your AI business automation workspace.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<div class="text-warning small mt-1">{{ error }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  {% if form.non_field_errors %}<div class="alert alert-warning">{{ form.non_field_errors }}</div>{% endif %}
+  <button class="btn btn-light w-100" type="submit">Log in</button>
+</form>
+<a class="btn btn-outline-light w-100 mt-3" href="/social/google/login/">Continue with Google</a>
+<div class="d-flex justify-content-between small mt-4">
+  <a class="text-white" href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+  <a class="text-white" href="{% url 'accounts:signup' %}">Create account</a>
+</div>
+{% endblock %}

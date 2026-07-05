@@ -1,0 +1,10 @@
+from django.db import migrations, models
+import django.db.models.deletion
+
+class Migration(migrations.Migration):
+    initial = True
+    dependencies = [("organizations", "0001_initial")]
+    operations = [
+        migrations.CreateModel(name="Plan", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("created_at", models.DateTimeField(auto_now_add=True)), ("updated_at", models.DateTimeField(auto_now=True)), ("name", models.CharField(max_length=120, unique=True)), ("slug", models.SlugField(max_length=120, unique=True)), ("monthly_price_cents", models.PositiveIntegerField(default=0)), ("currency", models.CharField(default="USD", max_length=3)), ("ai_employee_limit", models.PositiveIntegerField(default=1)), ("document_limit", models.PositiveIntegerField(default=100)), ("workflow_limit", models.PositiveIntegerField(default=5)), ("is_active", models.BooleanField(default=True))], options={"ordering": ["monthly_price_cents", "name"]}),
+        migrations.CreateModel(name="Subscription", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("created_at", models.DateTimeField(auto_now_add=True)), ("updated_at", models.DateTimeField(auto_now=True)), ("status", models.CharField(choices=[("trialing", "Trialing"), ("active", "Active"), ("past_due", "Past Due"), ("cancelled", "Cancelled")], default="trialing", max_length=20)), ("payment_provider", models.CharField(blank=True, max_length=40)), ("provider_customer_id", models.CharField(blank=True, max_length=255)), ("provider_subscription_id", models.CharField(blank=True, max_length=255)), ("current_period_start", models.DateTimeField(blank=True, null=True)), ("current_period_end", models.DateTimeField(blank=True, null=True)), ("cancel_at_period_end", models.BooleanField(default=False)), ("organization", models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name="subscription", to="organizations.organization")), ("plan", models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name="subscriptions", to="billing.plan"))]),
+    ]
